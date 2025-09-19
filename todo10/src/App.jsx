@@ -18,7 +18,7 @@ function App() {
   setTodos((prev)=>prev.filter((todo)=>todo.id !== id))
  }
  const toggleComplete =(id)=>{
-  setTodos((prev)=>prev.map((todo)=> todo.id === id ? {...todo,completed:!todo.completed}: todo))
+  setTodos((prev)=>prev.map((todo)=> todo.id === id ? {...todo , completed : !todo.completed}: todo))
  }
  //basic context end
  //local storage start
