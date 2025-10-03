@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@tailwindcss base;
+@tailwindcss component;
+@tailwindcss utilities;
