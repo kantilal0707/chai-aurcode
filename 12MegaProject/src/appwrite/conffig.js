@@ -5,6 +5,7 @@ export class Service {
     client = new Client();
     databases;
     bucket;
+
     constructor (){
         this.client
         .setEndpoint(conf.appwriteUrl)
@@ -34,7 +35,7 @@ export class Service {
     }
     async updatePost ( slug ,{title, content, featuredImage, status }){
       try {
-        return await this. databases.updateDocument(
+        return await this.databases.updateDocument(
             conf.appwriteDatabaseId,
             conf.appwriteCollectionId,
             slug,{
@@ -81,7 +82,7 @@ export class Service {
          return await this.databases.listDocuments(
             conf.appwriteDatabaseId,
             conf.appwriteCollectionId,
-            queries,
+            queries
 
          );
       }
@@ -111,7 +112,7 @@ export class Service {
             conf.appwriteBucketId,
             fileId
           )
-          return true
+          return true;
         }
         catch(error){
              console.log("appwrite service:: deleteFile::error",error)
@@ -121,7 +122,7 @@ export class Service {
     getFilePreview(fileId){
         return  this.bucket.getFilePreview(
             conf.appwriteBucketId,
-            fileId,
+            fileId
         );
     }
 }

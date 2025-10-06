@@ -1,22 +1,22 @@
-import Conf from "../../conf/config.js";
+import Conf from "../../conf/config";
 
-import { Client, Account,ID } from "appwrite";
+import { Client, Account, ID } from "appwrite";
 export  class AuthService{
     client = new Client();
     account;   
 
-    constructor( ){
+    constructor(){
         
        this.client
         .setEndpoint(Conf.appwriteUrl)
          .setProject(Conf.appwriteProjectId);
-        this.account = new Account(this.client)
+        this.account = new Account(this.client);
     }
 
 
     async  createAccount ({ email, password ,name}){
       try{
-        const userAccount = await this. account.create(
+        const userAccount = await  this. account.create(
             ID.unique(),
             email,
             password,
@@ -30,15 +30,15 @@ export  class AuthService{
         }
       }
       catch(error){
-        console.log("appwrite service:: createAccount:: error",error)
+        console.log("appwrite service :: createAccount :: error",error)
       }
 
     }
     async  login  ({ email, password }){
     try{
-        return  await this.account.createEmailSession( ID.unique() ,email,password);
+        return  await this.account.createEmailSession( email,password);
        } catch(error) {
-        console.log("appwrite servie:: login::error", error)
+        console.log("appwrite servie :: login :: error", error)
        }
          
 
@@ -47,16 +47,18 @@ export  class AuthService{
         try{
           return await this.account.get();
         }
-        catch{
-            console.log("Appwrite service:: getCurrentUSer:: error",error)
+        catch(error){
+            console.log("appwrite service :: getCurrentUSer :: error", error)
+            
         }
         return null;
+        
     }
     async logout (){
           try {
             await this.account.deleteSessions();
           } catch (error) {
-            console.log ("Appwrite service:: logout::error ", error);
+            console.log ("appwrite service :: logout :: error ", error);
           }
     }
 

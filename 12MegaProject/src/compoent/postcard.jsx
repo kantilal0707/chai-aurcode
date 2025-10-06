@@ -15,4 +15,4 @@ function postcard({ id, title, featuredImage}) {
   )
 }
 
-export default postcard
+export default postcard;

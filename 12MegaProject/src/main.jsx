@@ -11,6 +11,7 @@ import EditPost from './compoent/pages/editPost.jsx'
 import Allposts from './compoent/pages/allposts.jsx'
 import Signup from './compoent/signup.jsx'
 import Post from './compoent/pages/post.jsx'
+import Home from "./compoent/pages/home.jsx"
 
 const router =  createBrowserRouter([
    {
@@ -40,7 +41,8 @@ const router =  createBrowserRouter([
       {
         path : '/allposts',
         element:(
-          <AuthLayout authentication ={""}>
+          <AuthLayout authentication >
+            {""}
             <Allposts/>
           </AuthLayout>
         )
@@ -48,7 +50,8 @@ const router =  createBrowserRouter([
       {
         path : '/addPost',
         element:(
-          <AuthLayout authentication ={""}>
+          <AuthLayout authentication>
+            {""}
            <AddPost/>
           </AuthLayout>
         )
@@ -56,7 +59,8 @@ const router =  createBrowserRouter([
       {
         path : '/editPost',
         element:(
-          <AuthLayout authentication ={""}>
+          <AuthLayout authentication >
+            {""}
            <EditPost/>
           </AuthLayout>
         )
@@ -64,7 +68,7 @@ const router =  createBrowserRouter([
       {
         path : '/post/:slug',
         element:(
-          <AuthLayout authentication ={""}>
+          <AuthLayout authentication>
            <Post/>
           </AuthLayout>
         )

@@ -3,13 +3,13 @@ import appwriteService from '../../appwrite/conffig';
 import { Container, Postcard } from '../../compoent';
 function allposts() {
     const [posts, setPosts] = useState([]);
-    useEffect (()=>{
+     useEffect (()=>{
      appwriteService.getPosts ([]).then ((posts)=>{
         if (posts){
             setPosts(posts.documents)
         }
     })
-  },[]);
+  },[])
   return (
     <div className='w-fulll py-8'>
       <Container>

@@ -5,7 +5,7 @@ import { login   } from '../store/authSlice'
 import {Button,Input ,Login}from "./index"
 import { useDispatch } from 'react-redux'
 import { useForm } from 'react-hook-form'
-
+import { Logo } from './index'
 
 function signup() {
     const navigate = useNavigate()
@@ -68,7 +68,8 @@ function signup() {
                                            ... register("password",{
                                              required:true,
                                            })}/>
-                                           <Button type ="submit" className='w-full'>Create Account</Button>
+                                           <Button type ="submit" className='w-full'
+                                            >Create Account</Button>
                 </div>
 
                </form>
@@ -77,4 +78,4 @@ function signup() {
   )
 }
 
-export default signup
+export default signup;
